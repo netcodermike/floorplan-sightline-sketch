@@ -12,3 +12,8 @@ test('moving between viewpoints changes visibility and wall positions are reject
   assert.notEqual(...samples);
   assert.throws(() => visibleFloor(5, 4, [[5, 0, 5, 10]]), /partition/);
 });
+test("a zero-length segment blocks no sightlines and malformed walls are rejected", () => {
+  assert.deepEqual(visibleFloor(5, 5, [[5, 5, 5, 5]]), visibleFloor(5, 5, []));
+  assert.throws(() => visibleFloor(5, 5, [[5, 0, Infinity, 10]]), RangeError);
+  assert.throws(() => visibleFloor(5, 5, [[5, 0, 10]]), RangeError);
+});
